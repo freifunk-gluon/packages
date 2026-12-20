@@ -31,6 +31,7 @@
 
 #define MAX_LINE_LENGTH 512
 #define MANIFEST_DEADLINE_MSEC 600000
+#define IMAGE_DEADLINE_MSEC 1800000
 #define STRINGIFY_(str) #str
 #define STRINGIFY(str) STRINGIFY_(str)
 
@@ -392,7 +393,7 @@ static bool autoupdate(const char *mirror, struct settings *s, int lock_fd) {
 		char image_url[strlen(mirror) + strlen(m->image_filename) + 2];
 		sprintf(image_url, "%s/%s", mirror, m->image_filename);
 		ecdsa_sha256_init(&image_ctx.hash_ctx);
-		int err_code = get_url(image_url, &recv_image_cb, &image_ctx, m->imagesize, 0, s->old_version);
+		int err_code = get_url(image_url, &recv_image_cb, &image_ctx, m->imagesize, IMAGE_DEADLINE_MSEC, s->old_version);
 		puts("");
 		if (err_code != 0) {
 			fprintf(stderr, "autoupdater: warning: error downloading image: %s\n", uclient_get_errmsg(err_code));
