@@ -346,7 +346,7 @@ static bool autoupdate(const char *mirror, struct settings *s, int lock_fd) {
 	run_dir(download_d_dir);
 
 	struct recv_image_ctx image_ctx = { .downloaded = -1 };
-	image_ctx.fd = open(firmware_path, O_WRONLY|O_CREAT, 0600);
+	image_ctx.fd = open(firmware_path, O_WRONLY|O_CREAT|O_TRUNC, 0600);
 	if (image_ctx.fd < 0) {
 		fprintf(stderr, "autoupdater: error: failed opening firmware file %s\n", firmware_path);
 		goto fail_after_download;
